@@ -38,7 +38,8 @@ npm run generate
 Outputs are written to `dist/`:
 
 - `miura-pleated-shade.stl`
-- `snap-fit-retaining-ring.stl`
+- `bottom-retaining-ring.stl`
+- `top-retaining-ring.stl`
 - `anti-glare-led-collar.stl`
 - `miura-crease-pattern.svg`
 
@@ -48,7 +49,7 @@ Outputs are written to `dist/`:
 node --test
 ```
 
-The suite is deterministic and currently contains 15 tests.
+The suite is deterministic and currently contains 16 tests.
 
 ## Use the offline studio
 

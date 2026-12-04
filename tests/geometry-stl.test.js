@@ -7,6 +7,8 @@ import {
   PRINT_LIMITS,
   createPleatedShell,
   createAnnularRing,
+  createBottomRetainingRing,
+  createTopRetainingRing,
   createAntiGlareCollar
 } from '../src/geometry.js';
 import { boundingBox, encodeBinarySTL, meshVolume, parseBinarySTL, validateWatertight } from '../src/stl.js';
@@ -21,15 +23,25 @@ test('printability constraints satisfy wall, clearance, and 180 mm bed bounds', 
   const shade = createPleatedShell();
   assert.ok(shade.nominalWallMm >= PRINT_LIMITS.minWallMm);
   assert.ok(shade.params.clearanceMm >= PRINT_LIMITS.minClearanceMm);
-  for (const mesh of [shade, createAnnularRing(), createAntiGlareCollar()]) {
+  for (const mesh of [shade, createBottomRetainingRing(), createTopRetainingRing(), createAntiGlareCollar()]) {
     const box = boundingBox(mesh);
     assert.ok(box.size[0] <= PRINT_LIMITS.maxBedXmm, `${mesh.name} x=${box.size[0]}`);
     assert.ok(box.size[1] <= PRINT_LIMITS.maxBedYmm, `${mesh.name} y=${box.size[1]}`);
   }
 });
 
+test('retaining rings include an inward snap bead and mirrored top/bottom orientations', () => {
+  const bottom = createBottomRetainingRing();
+  const top = createTopRetainingRing();
+  const minRadius = Math.min(...bottom.vertices.map(([x, y]) => Math.hypot(x, y)));
+  assert.ok(minRadius < bottom.params.innerR);
+  assert.equal(bottom.params.snapBeadMm > 0, true);
+  assert.notEqual(bottom.name, top.name);
+  assert.equal(bottom.faces.length, top.faces.length);
+});
+
 test('all printable parts are watertight, oriented manifolds with positive volume', () => {
-  for (const mesh of [createPleatedShell(), createAnnularRing(), createAntiGlareCollar()]) {
+  for (const mesh of [createPleatedShell(), createBottomRetainingRing(), createTopRetainingRing(), createAntiGlareCollar()]) {
     const topology = validateWatertight(mesh);
     assert.equal(topology.watertight, true, mesh.name);
     assert.equal(topology.manifoldOriented, true, mesh.name);
@@ -51,7 +63,7 @@ test('binary STL encoder emits byte-exact parseable triangle records', () => {
 });
 
 test('generated on-disk STL artifacts parse and match their declared counts', async () => {
-  for (const name of ['miura-pleated-shade.stl', 'snap-fit-retaining-ring.stl', 'anti-glare-led-collar.stl']) {
+  for (const name of ['miura-pleated-shade.stl', 'bottom-retaining-ring.stl', 'top-retaining-ring.stl', 'anti-glare-led-collar.stl']) {
     const data = await readFile(join(root, 'dist', name));
     const parsed = parseBinarySTL(data);
     assert.ok(parsed.count > 100);

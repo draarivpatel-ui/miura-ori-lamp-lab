@@ -78,38 +78,90 @@ export function createPleatedShell(options = {}) {
   return { name: 'miura-pleated-shade', vertices, faces, params: p, nominalWallMm: p.wallMm };
 }
 
-export function createAnnularRing(options = {}) {
+function signedVolume(mesh) {
+  let volume = 0;
+  for (const f of mesh.faces) {
+    const a = mesh.vertices[f[0]];
+    const b = mesh.vertices[f[1]];
+    const c = mesh.vertices[f[2]];
+    volume += (a[0] * (b[1] * c[2] - b[2] * c[1]) -
+      a[1] * (b[0] * c[2] - b[2] * c[0]) +
+      a[2] * (b[0] * c[1] - b[1] * c[0])) / 6;
+  }
+  return volume;
+}
+
+export function createRevolvedProfile(profile, segments = 56, name = 'revolved-profile') {
+  const vertices = [];
+  let faces = [];
+  const id = (j, c) => j * segments + ((c + segments) % segments);
+  for (const [radius, z] of profile) {
+    for (let c = 0; c < segments; c++) {
+      const t = (2 * Math.PI * c) / segments;
+      vertices.push([radius * Math.cos(t), radius * Math.sin(t), z]);
+    }
+  }
+  for (let j = 0; j < profile.length; j++) {
+    const nextJ = (j + 1) % profile.length;
+    for (let c = 0; c < segments; c++) {
+      const n = c + 1;
+      faces.push([id(j, c), id(j, n), id(nextJ, n)]);
+      faces.push([id(j, c), id(nextJ, n), id(nextJ, c)]);
+    }
+  }
+  const mesh = { name, vertices, faces };
+  if (signedVolume(mesh) < 0) {
+    faces = faces.map(f => [f[0], f[2], f[1]]);
+    mesh.faces = faces;
+  }
+  return mesh;
+}
+
+export function retainingRingProfile(options = {}) {
   const p = { ...DEFAULT_LAMP, ...options };
   const innerR = p.radiusMm - p.amplitudeMm - p.wallMm - p.clearanceMm;
   const outerR = innerR + p.ringWidthMm;
-  const z0 = 0;
-  const z1 = p.ringHeightMm;
-  const segments = p.pleatsAround * 4;
-  const vertices = [];
-  const faces = [];
-  const id = (side, zrow, c) => side * 2 * segments + zrow * segments + ((c + segments) % segments);
-  for (let side = 0; side < 2; side++) {
-    const radius = side === 0 ? outerR : innerR;
-    for (let zrow = 0; zrow < 2; zrow++) {
-      const z = zrow === 0 ? z0 : z1;
-      for (let c = 0; c < segments; c++) {
-        const t = (2 * Math.PI * c) / segments;
-        vertices.push([radius * Math.cos(t), radius * Math.sin(t), z]);
-      }
-    }
-  }
-  for (let c = 0; c < segments; c++) {
-    const n = c + 1;
-    faces.push([id(0, 0, c), id(0, 0, n), id(0, 1, n)]);
-    faces.push([id(0, 0, c), id(0, 1, n), id(0, 1, c)]);
-    faces.push([id(1, 0, c), id(1, 1, n), id(1, 0, n)]);
-    faces.push([id(1, 0, c), id(1, 1, c), id(1, 1, n)]);
-    faces.push([id(1, 1, c), id(0, 1, c), id(0, 1, n)]);
-    faces.push([id(1, 1, c), id(0, 1, n), id(1, 1, n)]);
-    faces.push([id(1, 0, c), id(0, 0, n), id(0, 0, c)]);
-    faces.push([id(1, 0, c), id(1, 0, n), id(0, 0, n)]);
-  }
-  return { name: 'snap-fit-retaining-ring', vertices, faces, params: { ...p, innerR, outerR }, nominalWallMm: p.ringWidthMm };
+  const h = p.ringHeightMm;
+  const bead = Math.min(0.8, p.ringWidthMm * 0.18);
+  return {
+    innerR,
+    outerR,
+    bead,
+    points: [
+      [innerR, 0],
+      [outerR, 0],
+      [outerR, h],
+      [innerR, h],
+      [innerR, h * 0.74],
+      [innerR - bead, h * 0.64],
+      [innerR - bead, h * 0.52],
+      [innerR, h * 0.42]
+    ]
+  };
+}
+
+export function createAnnularRing(options = {}) {
+  const p = { ...DEFAULT_LAMP, ...options };
+  const profile = retainingRingProfile(p);
+  const mesh = createRevolvedProfile(profile.points, p.pleatsAround * 4, options.name || 'snap-fit-retaining-ring');
+  mesh.params = { ...p, innerR: profile.innerR, outerR: profile.outerR, snapBeadMm: profile.bead };
+  mesh.nominalWallMm = p.ringWidthMm;
+  return mesh;
+}
+
+export function createBottomRetainingRing(options = {}) {
+  const mesh = createAnnularRing({ ...options, name: 'bottom-retaining-ring' });
+  return mesh;
+}
+
+export function createTopRetainingRing(options = {}) {
+  const base = createAnnularRing({ ...options, name: 'top-retaining-ring' });
+  const h = base.params.ringHeightMm;
+  return {
+    ...base,
+    vertices: base.vertices.map(([x, y, z]) => [x, y, h - z]),
+    faces: base.faces.map(f => [f[0], f[2], f[1]])
+  };
 }
 
 export function createAntiGlareCollar(options = {}) {

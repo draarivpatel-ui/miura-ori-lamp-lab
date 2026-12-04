@@ -40,14 +40,19 @@ module pleated_prism_shell() {
 
 module retaining_ring(z=0) {
   inner = radius - amplitude - wall - clearance;
-  translate([0,0,z]) difference() {
-    union() {
-      cylinder(h=ring_height, r=inner + ring_width);
-      // shallow snap bead, printed as part of the ring
-      translate([0,0,ring_height*0.58]) cylinder(h=0.8, r=inner + ring_width + 0.7, $fn=$fn);
-    }
-    translate([0,0,-0.1]) cylinder(h=ring_height+0.2, r=inner);
-  }
+  bead = min(0.8, ring_width * 0.18);
+  // Rotated closed annular profile with a shallow inward snap bead.
+  translate([0,0,z]) rotate_extrude(convexity=8)
+    polygon([
+      [inner, 0],
+      [inner + ring_width, 0],
+      [inner + ring_width, ring_height],
+      [inner, ring_height],
+      [inner, ring_height * 0.74],
+      [inner - bead, ring_height * 0.64],
+      [inner - bead, ring_height * 0.52],
+      [inner, ring_height * 0.42]
+    ]);
 }
 
 module anti_glare_collar() {

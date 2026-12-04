@@ -139,7 +139,8 @@ npm run generate
 It writes these geometry artifacts into the project output directory:
 
 - `miura-pleated-shade.stl`
-- `snap-fit-retaining-ring.stl`
+- `bottom-retaining-ring.stl`
+- `top-retaining-ring.stl`
 - `anti-glare-led-collar.stl`
 - `miura-crease-pattern.svg`
 
@@ -209,7 +210,7 @@ It verifies:
 - deterministic SVG crease-pattern export
 - absence of external runtime CDN references in the web studio
 
-Current draft test status: **15 passing, 0 failing**.
+Current draft test status: **16 passing, 0 failing**.
 
 These are software geometry checks. They are not a substitute for printer calibration, material selection, or physical safety review.
 
