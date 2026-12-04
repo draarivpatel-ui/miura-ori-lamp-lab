@@ -48,6 +48,16 @@ test('flat SVG crease segments use the parametric Miura edge lengths', () => {
 
 test('offline web studio has no external runtime dependencies or CDN references', async () => {
   const html = await readFile(join(root, 'web', 'index.html'), 'utf8');
+  const rootHtml = await readFile(join(root, 'index.html'), 'utf8');
+  assert.match(rootHtml, /<base href="web\/">/);
+  for (const marker of [
+    'property="og:title"',
+    'property="og:description"',
+    'property="og:url" content="https://aariv.xyz/miura-ori-lamp-lab/"',
+    'property="og:image" content="https://aariv.xyz/miura-ori-lamp-lab/docs/og-preview.png"',
+    'name="twitter:card" content="summary_large_image"',
+    'name="twitter:image" content="https://aariv.xyz/miura-ori-lamp-lab/docs/og-preview.png"'
+  ]) assert.ok(rootHtml.includes(marker), marker);
   assert.match(html, /foldCanvas/);
   assert.match(html, /poissonCanvas/);
   assert.match(html, /Export default STL/);
