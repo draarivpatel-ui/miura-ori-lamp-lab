@@ -10,9 +10,10 @@ import {
   createBottomRetainingRing,
   createTopRetainingRing,
   createAntiGlareCollar,
-  estimatePleatedShellNormalWall
+  estimatePleatedShellNormalWall,
+  assemblyLayout
 } from '../src/geometry.js';
-import { boundingBox, encodeBinarySTL, meshVolume, parseBinarySTL, validateWatertight } from '../src/stl.js';
+import { boundingBox, encodeBinarySTL, meshVolume, parseBinarySTL, triangleNormal, validateWatertight } from '../src/stl.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -33,13 +34,17 @@ test('printability constraints satisfy wall, clearance, and 180 mm bed bounds', 
   }
 });
 
-test('retaining rings include an inward snap bead and mirrored top/bottom orientations', () => {
+test('friction-fit retaining rings overlap the shell and grip near the pleat crests', () => {
   const bottom = createBottomRetainingRing();
   const top = createTopRetainingRing();
-  const minRadius = Math.min(...bottom.vertices.map(([x, y]) => Math.hypot(x, y)));
-  assert.ok(minRadius < bottom.params.innerR);
-  assert.ok(bottom.params.innerR >= bottom.params.radiusMm + bottom.params.amplitudeMm + bottom.params.clearanceMm);
-  assert.equal(bottom.params.snapBeadMm > 0, true);
+  const layout = assemblyLayout();
+  const shellOuter = bottom.params.radiusMm + bottom.params.amplitudeMm;
+  assert.ok(bottom.params.openingR >= shellOuter + bottom.params.clearanceMm);
+  assert.equal(bottom.params.gripR, shellOuter - bottom.params.ringInterferenceMm);
+  assert.ok(bottom.params.radialInterferenceMm > 0);
+  assert.equal(layout.bottomContactZ[1] - layout.bottomContactZ[0], bottom.params.ringOverlapMm);
+  assert.equal(layout.topContactZ[1] - layout.topContactZ[0], bottom.params.ringOverlapMm);
+  assert.equal(layout.collarZ, 0);
   assert.notEqual(bottom.name, top.name);
   assert.equal(bottom.faces.length, top.faces.length);
 });
@@ -64,6 +69,38 @@ test('binary STL encoder emits byte-exact parseable triangle records', () => {
   assert.equal(parsed.triangles.length, mesh.faces.length);
   assert.ok(parsed.triangles.every(t => t.attribute === 0));
   assert.ok(parsed.triangles.every(t => t.values.every(Number.isFinite)));
+  for (let i = 0; i < mesh.faces.length; i++) {
+    const face = mesh.faces[i];
+    const expected = triangleNormal(mesh.vertices[face[0]], mesh.vertices[face[1]], mesh.vertices[face[2]]);
+    const stored = parsed.triangles[i].values.slice(0, 3);
+    const dot = expected[0] * stored[0] + expected[1] * stored[1] + expected[2] * stored[2];
+    assert.ok(dot > 0.999999, `stored normal ${i} does not match winding`);
+    assert.ok(Math.hypot(...stored) > 0.999999, `stored normal ${i} is not unit length`);
+  }
+});
+
+test('invalid numeric geometry inputs are rejected instead of serializing corrupt meshes', () => {
+  for (const options of [
+    { wallMm: NaN },
+    { wallMm: Infinity },
+    { clearanceMm: NaN },
+    { radiusMm: 0 },
+    { radiusMm: -1 },
+    { radiusMm: Infinity },
+    { heightMm: 0 },
+    { heightMm: NaN },
+    { rows: 0 },
+    { rows: 1.5 },
+    { pleatsAround: 0 },
+    { pleatsAround: 1.5 },
+    { amplitudeMm: NaN },
+    { ringInterferenceMm: NaN },
+    { ringOverlapMm: 0 }
+  ]) {
+    assert.throws(() => createPleatedShell(options), undefined, JSON.stringify(options));
+  }
+  assert.throws(() => createAnnularRing({ clearanceMm: NaN }));
+  assert.equal(createPleatedShell().vertices.flat().every(Number.isFinite), true);
 });
 
 test('generated on-disk STL artifacts parse and match their declared counts', async () => {

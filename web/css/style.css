@@ -65,6 +65,10 @@ button {
   font-weight: 650;
 }
 button:hover { background: #303b5a; }
+input:focus-visible, button:focus-visible {
+  outline: 3px solid #8ec5ff;
+  outline-offset: 2px;
+}
 .readout {
   display: grid;
   grid-template-columns: 1fr auto;

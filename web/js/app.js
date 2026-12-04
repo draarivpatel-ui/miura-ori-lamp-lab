@@ -7,7 +7,10 @@
     thetaOut: $('thetaOut'), alphaOut: $('alphaOut'), aOut: $('aOut'), bOut: $('bOut'), lightOut: $('lightOut'),
     readout: $('readout'), fold: $('foldCanvas'), plot: $('poissonCanvas'), animate: $('animate')
   };
-  let running = true;
+  const reducedMotionQuery = typeof window.matchMedia === 'function'
+    ? window.matchMedia('(prefers-reduced-motion: reduce)')
+    : { matches: false };
+  let running = !reducedMotionQuery.matches;
   let phaseDirection = 1;
 
   function values() {
@@ -185,6 +188,15 @@
     setTimeout(() => URL.revokeObjectURL(url), 500);
   }
 
+  if (typeof reducedMotionQuery.addEventListener === 'function') {
+    reducedMotionQuery.addEventListener('change', event => {
+      if (event.matches) {
+        running = false;
+        ui.animate.textContent = 'Resume folding animation';
+      }
+    });
+  }
+
   for (const el of [ui.theta, ui.alpha, ui.a, ui.b, ui.light]) el.addEventListener('input', render);
   ui.animate.addEventListener('click', () => {
     running = !running;
@@ -200,6 +212,7 @@
     download(new Blob([svg], { type: 'image/svg+xml' }), 'miura-crease-pattern.svg');
   });
 
+  ui.animate.textContent = running ? 'Pause folding animation' : 'Resume folding animation';
   render();
   requestAnimationFrame(tick);
 }());

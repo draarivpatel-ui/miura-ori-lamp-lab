@@ -24,7 +24,7 @@ Use only truthful captions and claims.
 ### Do not say unless independently true and documented
 
 - “I printed this”
-- “it snaps together perfectly”
+- “it fits together perfectly”
 - “it is bright enough for a room”
 - “it is heat safe”
 - “it fits every LED tea light”
@@ -55,7 +55,7 @@ A zero-dependency parametric design lab for a Miura-ori-inspired pleated LED tea
 
 ### Draft text
 
-This project turns a classic rigid-foldable Miura-ori mechanism into a parametric lighting-design laboratory. The diffuser is a pleated cylindrical/prism shell whose mountain and valley folds scatter light from a battery-powered LED tea light. The project also includes snap-fit retaining-ring geometry and an anti-glare LED collar.
+This project turns a classic rigid-foldable Miura-ori mechanism into a parametric lighting-design laboratory. The diffuser is a pleated cylindrical/prism shell whose mountain and valley folds scatter light from a battery-powered LED tea light. The project also includes friction-fit retaining-ring geometry and an anti-glare LED collar.
 
 The design is not just a static model. It includes a small mathematics library for the Miura-ori unit cell, a local browser studio that animates folding from flat sheet toward the pleated state, a Poisson's-ratio plot, a binary STL exporter, and an SVG mountain/valley crease-pattern exporter.
 
@@ -162,7 +162,7 @@ The STL files are binary triangle meshes written directly by a small pure-JavaSc
 
 ### Draft text
 
-The OpenSCAD source exposes mean radius, height, wall thickness, clearance, pleat count, amplitude, retaining-ring dimensions, collar height, and part selection. It includes assertions for:
+The OpenSCAD source exposes mean radius, height, wall thickness, clearance, pleat count, amplitude, retaining-ring dimensions, ring interference, ring overlap, collar height, and part selection. It includes assertions for:
 
 - wall thickness at least 2.0 mm
 - FDM clearance at least 0.35 mm
@@ -216,7 +216,7 @@ It verifies:
 - deterministic SVG crease-pattern export
 - absence of external runtime CDN references in the web studio
 
-Current draft test status: **18 passing, 0 failing**.
+Current draft test status: **19 passing, 0 failing**.
 
 These are software geometry checks. They are not a substitute for printer calibration, material selection, or physical safety review.
 
@@ -235,11 +235,11 @@ If a reader chooses to fabricate the design, the intended workflow is:
 5. Inspect the meshes in a slicer.
 6. Select a suitable heat-resistant, electrically safe material according to the LED manufacturer's guidance and the material manufacturer's data sheet.
 7. Print small clearance-test pieces before committing to a full print.
-8. Check fit without forcing the snap features.
-9. Assemble the bottom retaining ring, collar, shade, and top retaining ring only if the printed dimensions are appropriate.
+8. Check fit without forcing the friction-fit ring features.
+9. Assemble the bottom retaining ring, shade, and top retaining ring, then place the loose collar around the LED only if the printed dimensions are appropriate.
 10. Operate the LED only within the LED manufacturer's instructions and supervise the first use.
 
-Because no physical prototype is claimed in this draft, these steps are a design-intent workflow rather than verified build instructions.
+Because no physical prototype is claimed in this draft, these steps are a design-intent workflow rather than verified build instructions. The ring fit is a nominal friction-fit CAD model with 0.15 mm radial interference near the pleat crests; it is not a verified snap-fit or measured press-fit.
 
 ---
 
@@ -278,7 +278,7 @@ Every variation should be regenerated and retested rather than manually scaling 
 
 ### Draft text for Light up the Night
 
-MiuraOriLampLab explores how folded geometry can shape LED light before any physical part exists. The pleated shade, retaining rings, and anti-glare collar are parametric digital artifacts; the folding studio makes the light-and-shadow design process visible. The project is presented honestly as a CAD-rendered and mathematically verified design study, with an LED-only safety boundary and no fabricated prototype claims.
+MiuraOriLampLab explores how folded geometry can shape LED light before any physical part exists. The pleated shade, friction-fit retaining rings, and loose anti-glare collar are parametric digital artifacts; the folding studio makes the light-and-shadow design process visible. The project is presented honestly as a CAD-rendered and mathematically verified design study, with an LED-only safety boundary and no fabricated prototype claims.
 
 ### Draft text for Art and Sculpture
 

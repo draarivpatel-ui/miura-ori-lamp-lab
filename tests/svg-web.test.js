@@ -50,7 +50,9 @@ test('offline web studio has no external runtime dependencies or CDN references'
   const html = await readFile(join(root, 'web', 'index.html'), 'utf8');
   assert.match(html, /foldCanvas/);
   assert.match(html, /poissonCanvas/);
-  assert.match(html, /Export parametric STL/);
+  assert.match(html, /Export default STL/);
+  assert.match(html, /foldCanvas[^\n]*role="img"/);
+  assert.match(html, /poissonCanvas[^\n]*role="img"/);
   assert.match(html, /Export SVG crease pattern/);
   assert.doesNotMatch(html, /<script[^>]+src="https?:/i);
   assert.doesNotMatch(html, /<link[^>]+href="https?:/i);
@@ -60,5 +62,6 @@ test('offline web studio has no external runtime dependencies or CDN references'
     assert.doesNotMatch(text, /import\s*\(/i);
     assert.doesNotMatch(text, /cdn\./i);
     assert.ok(text.length > 500);
+    if (file.endsWith('app.js')) assert.match(text, /prefers-reduced-motion: reduce/);
   }
 });

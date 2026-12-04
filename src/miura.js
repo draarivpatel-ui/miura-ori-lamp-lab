@@ -10,8 +10,8 @@ export function radToDeg(rad) {
 
 export function createMiuraCell(options = {}) {
   const p = { ...DEFAULT_MIURA, ...options };
-  if (!(p.a > 0) || !(p.b > 0)) throw new Error('Miura edge lengths a and b must be positive');
-  if (!(p.alphaDeg > 0 && p.alphaDeg < 90)) throw new Error('Miura sector angle alpha must be in (0, 90) degrees');
+  if (!Number.isFinite(p.a) || !Number.isFinite(p.b) || p.a <= 0 || p.b <= 0) throw new Error('Miura edge lengths a and b must be positive finite numbers');
+  if (!Number.isFinite(p.alphaDeg) || !(p.alphaDeg > 0 && p.alphaDeg < 90)) throw new Error('Miura sector angle alpha must be finite and in (0, 90) degrees');
   return Object.freeze({ a: p.a, b: p.b, alphaDeg: p.alphaDeg, alpha: degToRad(p.alphaDeg) });
 }
 

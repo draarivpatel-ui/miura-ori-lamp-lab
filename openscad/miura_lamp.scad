@@ -8,16 +8,25 @@ $fn = 96;
 radius = 42;             // mean diffuser radius
 height = 74;             // diffuser height
 wall = 2.7;              // structural wall, constrained to >= 2.0 mm
-clearance = 0.4;         // snap clearance, constrained to >= 0.35 mm
+clearance = 0.4;         // ring-mouth clearance, constrained to >= 0.35 mm
 pleats = 12;             // pleat count around circumference
 amplitude = 4.0;         // radial pleat amplitude
 ring_height = 6;
 ring_width = 6;
+ring_interference = 0.15; // nominal radial friction-fit interference at pleat crests
+ring_overlap = 4.0;      // axial ring/shell overlap at each end
 collar_height = 16;
 part = "assembly";       // assembly | shade | top_ring | bottom_ring | collar
 
+assert(radius > 0, "radius must be positive");
+assert(height > 0, "height must be positive");
+assert(pleats >= 3, "at least three pleats are required");
+assert(amplitude >= 0, "pleat amplitude must be nonnegative");
 assert(wall >= 2.0, "structural wall must be at least 2.0 mm");
-assert(clearance >= 0.35, "FDM snap clearance must be at least 0.35 mm");
+assert(clearance >= 0.35, "FDM ring-mouth clearance must be at least 0.35 mm");
+assert(radius - amplitude - wall > 0, "radius, amplitude, and wall produce a nonpositive inner radius");
+assert(ring_interference >= 0 && ring_interference < radius + amplitude, "ring interference must be nonnegative and smaller than the shell outer radius");
+assert(ring_overlap > 0 && ring_overlap <= ring_height, "ring overlap must be positive and no greater than ring height");
 assert(2 * (radius + amplitude + wall) <= 180, "part exceeds 180 mm bed width");
 
 function star_points(rmid, amp, n) = [
@@ -39,19 +48,18 @@ module pleated_prism_shell() {
 }
 
 module retaining_ring(z=0) {
-  inner = radius + amplitude + clearance;
-  bead = min(0.8, ring_width * 0.18);
-  // Rotated closed annular profile with a shallow inward snap bead.
+  shell_outer = radius + amplitude;
+  opening = shell_outer + clearance;
+  grip = shell_outer - ring_interference;
+  // Rotated closed annular friction-fit profile.
   translate([0,0,z]) rotate_extrude(convexity=8)
     polygon([
-      [inner, 0],
-      [inner + ring_width, 0],
-      [inner + ring_width, ring_height],
-      [inner, ring_height],
-      [inner, ring_height * 0.74],
-      [inner - bead, ring_height * 0.64],
-      [inner - bead, ring_height * 0.52],
-      [inner, ring_height * 0.42]
+      [opening, 0],
+      [opening + ring_width, 0],
+      [opening + ring_width, ring_height],
+      [opening, ring_height],
+      [grip, ring_height * 0.78],
+      [grip, ring_height * 0.22]
     ]);
 }
 
@@ -69,10 +77,12 @@ module anti_glare_collar() {
 }
 
 module assembly() {
-  color([0.95,0.78,0.38,0.72]) translate([0,0,ring_height]) pleated_prism_shell();
+  shell_z = ring_height - ring_overlap;
+  top_ring_z = shell_z + height - ring_overlap;
+  color([0.95,0.78,0.38,0.72]) translate([0,0,shell_z]) pleated_prism_shell();
   color([0.18,0.32,0.52]) retaining_ring(0);
-  color([0.18,0.32,0.52]) top_retaining_ring(height+ring_height);
-  color([0.08,0.08,0.09]) translate([0,0,ring_height]) anti_glare_collar();
+  color([0.18,0.32,0.52]) top_retaining_ring(top_ring_z);
+  color([0.08,0.08,0.09]) anti_glare_collar();
 }
 
 if (part == "shade") pleated_prism_shell();

@@ -16,8 +16,36 @@ export const DEFAULT_LAMP = Object.freeze({
   amplitudeMm: 4.0,
   ringHeightMm: 6,
   ringWidthMm: 6,
+  ringInterferenceMm: 0.15,
+  ringOverlapMm: 4,
   collarHeightMm: 16
 });
+
+function finitePositive(value, name) {
+  if (!Number.isFinite(value) || value <= 0) throw new Error(`${name} must be a positive finite number`);
+}
+
+function lampParams(options = {}) {
+  const p = { ...DEFAULT_LAMP, ...options };
+  finitePositive(p.radiusMm, 'radiusMm');
+  finitePositive(p.heightMm, 'heightMm');
+  finitePositive(p.ringHeightMm, 'ringHeightMm');
+  finitePositive(p.ringWidthMm, 'ringWidthMm');
+  finitePositive(p.collarHeightMm, 'collarHeightMm');
+  if (!Number.isFinite(p.wallMm) || p.wallMm < PRINT_LIMITS.minWallMm) throw new Error('structural wall must be at least 2.0 mm');
+  if (!Number.isFinite(p.clearanceMm) || p.clearanceMm < PRINT_LIMITS.minClearanceMm) throw new Error('FDM clearance must be at least 0.35 mm');
+  if (!Number.isInteger(p.pleatsAround) || p.pleatsAround < 3) throw new Error('pleatsAround must be an integer of at least 3');
+  if (!Number.isInteger(p.rows) || p.rows < 1) throw new Error('rows must be a positive integer');
+  if (!Number.isFinite(p.rowPhaseShift)) throw new Error('rowPhaseShift must be finite');
+  if (!Number.isFinite(p.amplitudeMm) || p.amplitudeMm < 0) throw new Error('amplitudeMm must be a nonnegative finite number');
+  if (p.radiusMm - p.amplitudeMm - p.wallMm <= 0) throw new Error('radius, amplitude, and wall produce a nonpositive inner radius');
+  if (!Number.isFinite(p.ringInterferenceMm) || p.ringInterferenceMm < 0) throw new Error('ringInterferenceMm must be a nonnegative finite number');
+  if (p.ringInterferenceMm >= p.radiusMm + p.amplitudeMm) throw new Error('ringInterferenceMm must be smaller than the shell outer radius');
+  if (!Number.isFinite(p.ringOverlapMm) || p.ringOverlapMm <= 0 || p.ringOverlapMm > p.ringHeightMm) {
+    throw new Error('ringOverlapMm must be positive and no greater than ringHeightMm');
+  }
+  return p;
+}
 
 function frac(x) {
   return x - Math.floor(x);
@@ -29,7 +57,7 @@ function centeredTriangleWave(x) {
 }
 
 export function pleatRadius(row, col, options = {}) {
-  const p = { ...DEFAULT_LAMP, ...options };
+  const p = lampParams(options);
   const radialSegments = p.pleatsAround * 2;
   const angleTurns = (col / radialSegments) * p.pleatsAround;
   const phase = angleTurns + row * p.rowPhaseShift;
@@ -37,7 +65,7 @@ export function pleatRadius(row, col, options = {}) {
 }
 
 export function createPleatedShell(options = {}) {
-  const p = { ...DEFAULT_LAMP, ...options };
+  const p = lampParams(options);
   if (p.wallMm < PRINT_LIMITS.minWallMm) throw new Error('structural wall must be at least 2.0 mm');
   if (p.clearanceMm < PRINT_LIMITS.minClearanceMm) throw new Error('FDM clearance must be at least 0.35 mm');
   const radialSegments = p.pleatsAround * 2;
@@ -81,7 +109,7 @@ export function createPleatedShell(options = {}) {
 }
 
 export function estimatePleatedShellNormalWall(options = {}) {
-  const p = { ...DEFAULT_LAMP, ...options };
+  const p = lampParams(options);
   const radialSegments = p.pleatsAround * 2;
   const dtheta = (2 * Math.PI) / radialSegments;
   const dz = p.heightMm / p.rows;
@@ -149,33 +177,58 @@ export function createRevolvedProfile(profile, segments = 56, name = 'revolved-p
 }
 
 export function retainingRingProfile(options = {}) {
-  const p = { ...DEFAULT_LAMP, ...options };
-  const innerR = p.radiusMm + p.amplitudeMm + p.clearanceMm;
-  const outerR = innerR + p.ringWidthMm;
+  const p = lampParams(options);
+  const shellOuterR = p.radiusMm + p.amplitudeMm;
+  const openingR = shellOuterR + p.clearanceMm;
+  const gripR = shellOuterR - p.ringInterferenceMm;
+  const outerR = openingR + p.ringWidthMm;
   const h = p.ringHeightMm;
-  const bead = Math.min(0.8, p.ringWidthMm * 0.18);
   return {
-    innerR,
+    openingR,
+    gripR,
     outerR,
-    bead,
     points: [
-      [innerR, 0],
+      [openingR, 0],
       [outerR, 0],
       [outerR, h],
-      [innerR, h],
-      [innerR, h * 0.74],
-      [innerR - bead, h * 0.64],
-      [innerR - bead, h * 0.52],
-      [innerR, h * 0.42]
+      [openingR, h],
+      [gripR, h * 0.78],
+      [gripR, h * 0.22]
     ]
   };
 }
 
+export function assemblyLayout(options = {}) {
+  const p = lampParams(options);
+  const overlap = p.ringOverlapMm;
+  const shellZ = p.ringHeightMm - overlap;
+  const shellTopZ = shellZ + p.heightMm;
+  const topRingZ = shellTopZ - overlap;
+  return Object.freeze({
+    bottomRingZ: 0,
+    shellZ,
+    shellTopZ,
+    topRingZ,
+    collarZ: 0,
+    overlapMm: overlap,
+    bottomContactZ: Object.freeze([shellZ, p.ringHeightMm]),
+    topContactZ: Object.freeze([topRingZ, shellTopZ]),
+    totalHeightMm: topRingZ + p.ringHeightMm
+  });
+}
+
 export function createAnnularRing(options = {}) {
-  const p = { ...DEFAULT_LAMP, ...options };
+  const p = lampParams(options);
   const profile = retainingRingProfile(p);
-  const mesh = createRevolvedProfile(profile.points, p.pleatsAround * 4, options.name || 'snap-fit-retaining-ring');
-  mesh.params = { ...p, innerR: profile.innerR, outerR: profile.outerR, snapBeadMm: profile.bead };
+  const mesh = createRevolvedProfile(profile.points, p.pleatsAround * 4, options.name || 'friction-fit-retaining-ring');
+  mesh.params = {
+    ...p,
+    openingR: profile.openingR,
+    gripR: profile.gripR,
+    outerR: profile.outerR,
+    shellOuterR: p.radiusMm + p.amplitudeMm,
+    radialInterferenceMm: p.ringInterferenceMm
+  };
   mesh.nominalWallMm = p.ringWidthMm;
   return mesh;
 }
@@ -196,7 +249,7 @@ export function createTopRetainingRing(options = {}) {
 }
 
 export function createAntiGlareCollar(options = {}) {
-  const p = { ...DEFAULT_LAMP, ...options };
+  const p = lampParams(options);
   const innerBottom = 18;
   const innerTop = 25;
   const thickness = Math.max(p.wallMm, PRINT_LIMITS.minWallMm);

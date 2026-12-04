@@ -65,7 +65,9 @@ test('periodic rigid-sheet vertices preserve crease lengths and facet planarity'
 });
 
 test('invalid parameters are rejected', () => {
-  assert.throws(() => createMiuraCell({ a: 0 }), /positive/);
+  assert.throws(() => createMiuraCell({ a: 0 }), /positive finite/);
+  assert.throws(() => createMiuraCell({ a: Infinity }), /positive finite/);
   assert.throws(() => createMiuraCell({ alphaDeg: 90 }), /alpha/);
+  assert.throws(() => createMiuraCell({ alphaDeg: NaN }), /alpha/);
   assert.throws(() => miuraKinematics({}, 91), /theta/);
 });

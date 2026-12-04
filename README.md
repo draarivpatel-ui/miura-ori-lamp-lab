@@ -14,7 +14,7 @@
   - exact rigid parallelogram facet isometry checks
 - `src/geometry.js` + `src/stl.js` — pure-JavaScript indexed mesh and binary STL generator for:
   - pleated cylindrical/prism diffuser shell
-  - snap-fit top/bottom retaining ring geometry
+  - friction-fit top/bottom retaining ring geometry
   - anti-glare LED collar
 - `openscad/miura_lamp.scad` — parametric OpenSCAD source with dimensional assertions.
 - `web/index.html` — offline HTML5/canvas folding and backlit-luminance studio with no CDN and no runtime package dependency.
@@ -49,7 +49,7 @@ Outputs are written to `dist/`:
 node --test
 ```
 
-The suite is deterministic and currently contains 18 tests.
+The suite is deterministic and currently contains 19 tests.
 
 ## Use the offline studio
 
@@ -58,7 +58,7 @@ Open `web/index.html` directly in a browser. The studio can:
 1. animate the folding sequence from a flat sheet toward a pleated state,
 2. visualize idealized backlight transmission through alternating facets,
 3. plot Poisson's ratio versus fold angle,
-4. export a binary STL shade,
+4. export the default binary STL shade,
 5. export an SVG mountain/valley laser-scoring crease pattern.
 
 Everything runs locally in the page.
@@ -68,9 +68,12 @@ Everything runs locally in the page.
 The generator enforces these defaults and test bounds:
 
 - structural wall thickness: **2.7 mm nominal**, never below **2.0 mm**
-- FDM snap clearance: **0.4 mm nominal**, never below **0.35 mm**
-- maximum bed footprint: **95 x 95 mm**, within the required **180 x 180 mm**
+- FDM ring-mouth clearance: **0.4 mm nominal**, never below **0.35 mm**
+- maximum generated part footprint: **104.8 x 104.8 mm**, within the required **180 x 180 mm**
 - indexed triangle meshes are closed, consistently oriented, watertight manifolds with positive volume
+
+
+The retaining rings are nominal friction-fit geometry: each ring mouth opens with 0.4 mm clearance, while a central grip band is 0.15 mm smaller in radius than the pleat crests and overlaps each shell end by 4.0 mm in the CAD assembly. This is a design-intent fit model, not a physically verified snap or press-fit claim. The anti-glare collar is loose and rests on the same reference surface as the bottom ring.
 
 These are geometric/design checks only. They are not claims about the performance of any particular printer, material, slicer, or LED product.
 

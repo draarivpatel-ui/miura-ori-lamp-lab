@@ -32,7 +32,7 @@
       </label>
       <div class="buttons">
         <button id="animate">Pause folding animation</button>
-        <button id="exportStl">Export parametric STL</button>
+        <button id="exportStl">Export default STL</button>
         <button id="exportSvg">Export SVG crease pattern</button>
       </div>
       <dl id="readout" class="readout"></dl>
@@ -40,12 +40,12 @@
 
     <section class="panel stage">
       <h2>Rigid folding + backlit luminance preview</h2>
-      <canvas id="foldCanvas" width="900" height="560"></canvas>
+      <canvas id="foldCanvas" width="900" height="560" role="img" aria-label="Animated rigid Miura-ori folding preview with idealized backlight shading">Rigid Miura-ori folding preview; use the parameter outputs for numeric values.</canvas>
     </section>
 
     <section class="panel plot">
       <h2>In-plane Poisson's ratio vs fold angle</h2>
-      <canvas id="poissonCanvas" width="900" height="300"></canvas>
+      <canvas id="poissonCanvas" width="900" height="300" role="img" aria-label="Plot of negative in-plane Poisson ratio versus fold angle">Poisson ratio plot; use the numeric readout for the current value.</canvas>
       <p>The negative slope coupling is the auxetic signature: both planar cell dimensions contract together as the ideal Miura cell folds.</p>
     </section>
   </main>
