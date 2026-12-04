@@ -2,7 +2,7 @@
 
 ## MiuraOriLampLab — Parametric Rigid-Foldable Origami Pleated LED Diffuser & Auxetic Kinematics Lab
 
-**Contest fit:** draft copy for *Light up the Night* and *Art and Sculpture*.
+**Contest fit:** draft copy for *Light up the Night* (January 18 deadline) and *Art and Sculpture* (December 21 deadline). This repository does not register, submit, or schedule anything.
 
 **Publication status:** draft only. This document does not assert that the design has been printed, assembled, photographed, illuminated in physical form, or submitted anywhere.
 
