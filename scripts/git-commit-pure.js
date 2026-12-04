@@ -50,7 +50,10 @@ function buildTree(dir) {
       entries.push({ mode: '100644', name: ent.name, id, tree: false });
     }
   }
-  entries.sort((a, b) => (a.name + (a.tree ? '/' : '')).localeCompare(b.name + (b.tree ? '/' : ''), 'en', { numeric: false }));
+  entries.sort((a, b) => Buffer.compare(
+    Buffer.from(a.name + (a.tree ? '/' : '')),
+    Buffer.from(b.name + (b.tree ? '/' : ''))
+  ));
   const parts = [];
   for (const ent of entries) {
     parts.push(Buffer.from(`${ent.mode} ${ent.name}\0`), ent.id);
@@ -67,7 +70,7 @@ function listFiles(dir, prefix = '') {
     if (ent.isDirectory()) out.push(...listFiles(full, rel));
     else if (ent.isFile()) out.push({ rel, full });
   }
-  out.sort((a, b) => a.rel.localeCompare(b.rel));
+  out.sort((a, b) => a.rel < b.rel ? -1 : a.rel > b.rel ? 1 : 0);
   return out;
 }
 
