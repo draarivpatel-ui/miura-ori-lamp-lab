@@ -6,7 +6,8 @@ import {
   miuraKinematics,
   verifyFacetIsometry,
   numericPoissonRatio,
-  sampleKinematics
+  sampleKinematics,
+  verifyRigidSheet
 } from '../src/miura.js';
 
 test('Kawasaki flat-foldability holds exactly for the Miura degree-4 vertex', () => {
@@ -49,6 +50,17 @@ test('rigid parallelogram face side lengths and included angle are invariant', (
     assert.equal(iso.rigid, true);
     assert.ok(iso.lengthError < 1e-10);
     assert.ok(iso.angleErrorDeg < 1e-9);
+  }
+});
+
+test('periodic rigid-sheet vertices preserve crease lengths and facet planarity', () => {
+  for (const theta of [0, 20, 45, 89]) {
+    const result = verifyRigidSheet({ a: 28, b: 34, alphaDeg: 63 }, theta, 6, 5);
+    assert.equal(result.rigid, true);
+    assert.ok(result.maxAcrossError < 1e-9);
+    assert.ok(result.maxAlongError < 1e-9);
+    assert.ok(result.maxPlanarityError < 1e-9);
+    assert.equal(result.sheet.quads.length, 30);
   }
 });
 

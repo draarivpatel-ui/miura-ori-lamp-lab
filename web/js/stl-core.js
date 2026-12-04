@@ -10,10 +10,10 @@
   function pleatedShell(opts) {
     const radius = opts.radius || 42;
     const height = opts.height || 74;
-    const wall = Math.max(2.0, opts.wall || 2.2);
-    const pleats = opts.pleats || 14;
-    const rows = opts.rows || 10;
-    const amplitude = opts.amplitude || 5.5;
+    const wall = Math.max(2.0, opts.wall || 2.7);
+    const pleats = opts.pleats || 12;
+    const rows = opts.rows || 12;
+    const amplitude = opts.amplitude || 4.0;
     const seg = pleats * 2;
     const vertices = [];
     const faces = [];
@@ -24,7 +24,7 @@
         const z = height * r / rows;
         for (let c = 0; c < seg; c++) {
           const t = 2 * Math.PI * c / seg;
-          const outer = radius + amplitude * triWave((c + r) / 2);
+          const outer = radius + amplitude * triWave(c / 2 + r * 0.1);
           const rr = side === 0 ? outer : outer - wall;
           vertices.push([rr * Math.cos(t), rr * Math.sin(t), z]);
         }

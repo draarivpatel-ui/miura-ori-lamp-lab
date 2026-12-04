@@ -36,6 +36,16 @@ test('crease pattern dimensions are positive and segment endpoints finite', () =
   }
 });
 
+test('flat SVG crease segments use the parametric Miura edge lengths', () => {
+  const cell = { a: 28, b: 34, alphaDeg: 63 };
+  const data = creasePatternData(cell, 6, 5);
+  for (const s of data.segments) {
+    const length = Math.hypot(s.b[0] - s.a[0], s.b[1] - s.a[1]);
+    const expected = s.family === 'row' ? cell.b : cell.a;
+    assert.ok(Math.abs(length - expected) < 1e-9, `${s.family}: ${length} vs ${expected}`);
+  }
+});
+
 test('offline web studio has no external runtime dependencies or CDN references', async () => {
   const html = await readFile(join(root, 'web', 'index.html'), 'utf8');
   assert.match(html, /foldCanvas/);

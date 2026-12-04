@@ -49,7 +49,7 @@ Outputs are written to `dist/`:
 node --test
 ```
 
-The suite is deterministic and currently contains 16 tests.
+The suite is deterministic and currently contains 18 tests.
 
 ## Use the offline studio
 
@@ -67,7 +67,7 @@ Everything runs locally in the page.
 
 The generator enforces these defaults and test bounds:
 
-- structural wall thickness: **2.2 mm nominal**, never below **2.0 mm**
+- structural wall thickness: **2.7 mm nominal**, never below **2.0 mm**
 - FDM snap clearance: **0.4 mm nominal**, never below **0.35 mm**
 - maximum bed footprint: **95 x 95 mm**, within the required **180 x 180 mm**
 - indexed triangle meshes are closed, consistently oriented, watertight manifolds with positive volume
@@ -87,7 +87,13 @@ V = b cos(alpha) / r(theta)
 nu = -cos^2(theta) tan^2(alpha)
 ```
 
-The facet edge vectors `(0,L,H)` and `(S,V,0)` retain lengths `a` and `b` and included angle `alpha` for every admissible fold angle. This gives the project its exact rigid-face invariance test.
+The facet edge vectors `(0,L,H)` and `(S,V,0)` retain lengths `a` and `b` and included angle `alpha` for every admissible fold angle. A periodic rigid sheet is generated directly as
+
+```text
+P(i,j) = (i S, j L + (i mod 2) V, (j mod 2) H)
+```
+
+for integer vertex indices `(i,j)`. The test suite verifies both crease lengths and quadrilateral-facet planarity across the folding interval.
 
 ## License
 

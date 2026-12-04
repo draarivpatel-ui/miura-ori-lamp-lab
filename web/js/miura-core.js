@@ -25,6 +25,26 @@
     };
   }
 
+  function rigidSheet(a, b, alphaDeg, thetaDeg, cols, rows) {
+    const k = kinematics(a, b, alphaDeg, thetaDeg);
+    const vertices = [];
+    const quads = [];
+    const index = (i, j) => j * (cols + 1) + i;
+    for (let j = 0; j <= rows; j++) {
+      for (let i = 0; i <= cols; i++) {
+        vertices.push([
+          i * k.S,
+          j * k.L + (i % 2) * k.V,
+          (j % 2) * k.H
+        ]);
+      }
+    }
+    for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+      quads.push([index(i, j), index(i + 1, j), index(i + 1, j + 1), index(i, j + 1)]);
+    }
+    return { vertices, quads, cols, rows, kinematics: k };
+  }
+
   function verifyKawasaki(alphaDeg) {
     const angles = [alphaDeg, 180 - alphaDeg, 180 - alphaDeg, alphaDeg];
     const even = angles[0] + angles[2];
@@ -34,27 +54,20 @@
 
   function creaseSvg(a, b, alphaDeg, cellsX, cellsY) {
     const alpha = d2r(alphaDeg);
-    const dx = b;
-    const dy = a * Math.sin(alpha);
-    const skew = a * Math.cos(alpha) * 0.5;
+    const stepX = b * Math.sin(alpha);
+    const offsetY = b * Math.cos(alpha);
+    const stepY = a;
     const fmt = n => Number(n.toFixed(4)).toString();
-    const rows = [];
-    for (let j = 0; j <= cellsY; j++) {
-      const offset = (j % 2 ? skew : -skew) + (j % 2 ? dx * 0.5 : 0);
-      const row = [];
-      for (let i = 0; i <= cellsX; i++) row.push([i * dx + offset, j * dy]);
-      rows.push(row);
-    }
+    const point = (i, j) => [i * stepX, j * stepY + (i % 2) * offsetY];
     const segments = [];
     for (let j = 0; j <= cellsY; j++) for (let i = 0; i < cellsX; i++) {
-      segments.push({ p: rows[j][i], q: rows[j][i + 1], type: (i + j) % 2 ? 'valley' : 'mountain' });
+      segments.push({ p: point(i, j), q: point(i + 1, j), type: (i + j) % 2 ? 'valley' : 'mountain' });
     }
     for (let j = 0; j < cellsY; j++) for (let i = 0; i <= cellsX; i++) {
-      const ni = Math.max(0, Math.min(cellsX, i + (j % 2 ? -1 : 0)));
-      segments.push({ p: rows[j][i], q: rows[j + 1][ni], type: (i + j) % 2 ? 'mountain' : 'valley' });
+      segments.push({ p: point(i, j), q: point(i, j + 1), type: (i + j) % 2 ? 'mountain' : 'valley' });
     }
-    const width = cellsX * dx + Math.abs(skew) * 2 + dx * 0.5 + 24;
-    const height = cellsY * dy + 24;
+    const width = cellsX * stepX + 24;
+    const height = cellsY * stepY + Math.abs(offsetY) + 24;
     const lines = ['<?xml version="1.0" encoding="UTF-8"?>',
       `<svg xmlns="http://www.w3.org/2000/svg" width="${fmt(width)}mm" height="${fmt(height)}mm" viewBox="0 0 ${fmt(width)} ${fmt(height)}">`,
       '<title>Miura-ori mountain/valley laser-scoring crease pattern</title>',
@@ -68,5 +81,5 @@
     return lines.join('\n') + '\n';
   }
 
-  window.MiuraCore = { kinematics, verifyKawasaki, creaseSvg };
+  window.MiuraCore = { kinematics, rigidSheet, verifyKawasaki, creaseSvg };
 }());

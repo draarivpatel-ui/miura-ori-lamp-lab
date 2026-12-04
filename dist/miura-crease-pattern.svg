@@ -1,78 +1,78 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="257.7117mm" height="148.7409mm" viewBox="0 0 257.7117 148.7409" data-generator="MiuraOriLampLab">
+<svg xmlns="http://www.w3.org/2000/svg" width="205.7653mm" height="179.4357mm" viewBox="0 0 205.7653 179.4357" data-generator="MiuraOriLampLab">
   <title>Miura-ori mountain/valley laser-scoring crease pattern</title>
   <desc>Red solid: mountain score. Blue dashed: valley score. Dimensions are millimetres.</desc>
   <g transform="translate(12 12)" fill="none" stroke-linecap="round">
-    <line class="mountain row" x1="-6.3559" y1="0" x2="27.6441" y2="0" stroke="#d71920" stroke-width="0.35"/>
-    <line class="valley row" x1="27.6441" y1="0" x2="61.6441" y2="0" stroke="#1756d8" stroke-width="0.35" stroke-dasharray="3 1.6"/>
-    <line class="mountain row" x1="61.6441" y1="0" x2="95.6441" y2="0" stroke="#d71920" stroke-width="0.35"/>
-    <line class="valley row" x1="95.6441" y1="0" x2="129.6441" y2="0" stroke="#1756d8" stroke-width="0.35" stroke-dasharray="3 1.6"/>
-    <line class="mountain row" x1="129.6441" y1="0" x2="163.6441" y2="0" stroke="#d71920" stroke-width="0.35"/>
-    <line class="valley row" x1="163.6441" y1="0" x2="197.6441" y2="0" stroke="#1756d8" stroke-width="0.35" stroke-dasharray="3 1.6"/>
-    <line class="valley row" x1="23.3559" y1="24.9482" x2="57.3559" y2="24.9482" stroke="#1756d8" stroke-width="0.35" stroke-dasharray="3 1.6"/>
-    <line class="mountain row" x1="57.3559" y1="24.9482" x2="91.3559" y2="24.9482" stroke="#d71920" stroke-width="0.35"/>
-    <line class="valley row" x1="91.3559" y1="24.9482" x2="125.3559" y2="24.9482" stroke="#1756d8" stroke-width="0.35" stroke-dasharray="3 1.6"/>
-    <line class="mountain row" x1="125.3559" y1="24.9482" x2="159.3559" y2="24.9482" stroke="#d71920" stroke-width="0.35"/>
-    <line class="valley row" x1="159.3559" y1="24.9482" x2="193.3559" y2="24.9482" stroke="#1756d8" stroke-width="0.35" stroke-dasharray="3 1.6"/>
-    <line class="mountain row" x1="193.3559" y1="24.9482" x2="227.3559" y2="24.9482" stroke="#d71920" stroke-width="0.35"/>
-    <line class="mountain row" x1="-6.3559" y1="49.8964" x2="27.6441" y2="49.8964" stroke="#d71920" stroke-width="0.35"/>
-    <line class="valley row" x1="27.6441" y1="49.8964" x2="61.6441" y2="49.8964" stroke="#1756d8" stroke-width="0.35" stroke-dasharray="3 1.6"/>
-    <line class="mountain row" x1="61.6441" y1="49.8964" x2="95.6441" y2="49.8964" stroke="#d71920" stroke-width="0.35"/>
-    <line class="valley row" x1="95.6441" y1="49.8964" x2="129.6441" y2="49.8964" stroke="#1756d8" stroke-width="0.35" stroke-dasharray="3 1.6"/>
-    <line class="mountain row" x1="129.6441" y1="49.8964" x2="163.6441" y2="49.8964" stroke="#d71920" stroke-width="0.35"/>
-    <line class="valley row" x1="163.6441" y1="49.8964" x2="197.6441" y2="49.8964" stroke="#1756d8" stroke-width="0.35" stroke-dasharray="3 1.6"/>
-    <line class="valley row" x1="23.3559" y1="74.8445" x2="57.3559" y2="74.8445" stroke="#1756d8" stroke-width="0.35" stroke-dasharray="3 1.6"/>
-    <line class="mountain row" x1="57.3559" y1="74.8445" x2="91.3559" y2="74.8445" stroke="#d71920" stroke-width="0.35"/>
-    <line class="valley row" x1="91.3559" y1="74.8445" x2="125.3559" y2="74.8445" stroke="#1756d8" stroke-width="0.35" stroke-dasharray="3 1.6"/>
-    <line class="mountain row" x1="125.3559" y1="74.8445" x2="159.3559" y2="74.8445" stroke="#d71920" stroke-width="0.35"/>
-    <line class="valley row" x1="159.3559" y1="74.8445" x2="193.3559" y2="74.8445" stroke="#1756d8" stroke-width="0.35" stroke-dasharray="3 1.6"/>
-    <line class="mountain row" x1="193.3559" y1="74.8445" x2="227.3559" y2="74.8445" stroke="#d71920" stroke-width="0.35"/>
-    <line class="mountain row" x1="-6.3559" y1="99.7927" x2="27.6441" y2="99.7927" stroke="#d71920" stroke-width="0.35"/>
-    <line class="valley row" x1="27.6441" y1="99.7927" x2="61.6441" y2="99.7927" stroke="#1756d8" stroke-width="0.35" stroke-dasharray="3 1.6"/>
-    <line class="mountain row" x1="61.6441" y1="99.7927" x2="95.6441" y2="99.7927" stroke="#d71920" stroke-width="0.35"/>
-    <line class="valley row" x1="95.6441" y1="99.7927" x2="129.6441" y2="99.7927" stroke="#1756d8" stroke-width="0.35" stroke-dasharray="3 1.6"/>
-    <line class="mountain row" x1="129.6441" y1="99.7927" x2="163.6441" y2="99.7927" stroke="#d71920" stroke-width="0.35"/>
-    <line class="valley row" x1="163.6441" y1="99.7927" x2="197.6441" y2="99.7927" stroke="#1756d8" stroke-width="0.35" stroke-dasharray="3 1.6"/>
-    <line class="valley row" x1="23.3559" y1="124.7409" x2="57.3559" y2="124.7409" stroke="#1756d8" stroke-width="0.35" stroke-dasharray="3 1.6"/>
-    <line class="mountain row" x1="57.3559" y1="124.7409" x2="91.3559" y2="124.7409" stroke="#d71920" stroke-width="0.35"/>
-    <line class="valley row" x1="91.3559" y1="124.7409" x2="125.3559" y2="124.7409" stroke="#1756d8" stroke-width="0.35" stroke-dasharray="3 1.6"/>
-    <line class="mountain row" x1="125.3559" y1="124.7409" x2="159.3559" y2="124.7409" stroke="#d71920" stroke-width="0.35"/>
-    <line class="valley row" x1="159.3559" y1="124.7409" x2="193.3559" y2="124.7409" stroke="#1756d8" stroke-width="0.35" stroke-dasharray="3 1.6"/>
-    <line class="mountain row" x1="193.3559" y1="124.7409" x2="227.3559" y2="124.7409" stroke="#d71920" stroke-width="0.35"/>
-    <line class="valley zigzag" x1="-6.3559" y1="0" x2="23.3559" y2="24.9482" stroke="#1756d8" stroke-width="0.35" stroke-dasharray="3 1.6"/>
-    <line class="mountain zigzag" x1="27.6441" y1="0" x2="57.3559" y2="24.9482" stroke="#d71920" stroke-width="0.35"/>
-    <line class="valley zigzag" x1="61.6441" y1="0" x2="91.3559" y2="24.9482" stroke="#1756d8" stroke-width="0.35" stroke-dasharray="3 1.6"/>
-    <line class="mountain zigzag" x1="95.6441" y1="0" x2="125.3559" y2="24.9482" stroke="#d71920" stroke-width="0.35"/>
-    <line class="valley zigzag" x1="129.6441" y1="0" x2="159.3559" y2="24.9482" stroke="#1756d8" stroke-width="0.35" stroke-dasharray="3 1.6"/>
-    <line class="mountain zigzag" x1="163.6441" y1="0" x2="193.3559" y2="24.9482" stroke="#d71920" stroke-width="0.35"/>
-    <line class="valley zigzag" x1="197.6441" y1="0" x2="227.3559" y2="24.9482" stroke="#1756d8" stroke-width="0.35" stroke-dasharray="3 1.6"/>
-    <line class="mountain zigzag" x1="23.3559" y1="24.9482" x2="-6.3559" y2="49.8964" stroke="#d71920" stroke-width="0.35"/>
-    <line class="valley zigzag" x1="57.3559" y1="24.9482" x2="-6.3559" y2="49.8964" stroke="#1756d8" stroke-width="0.35" stroke-dasharray="3 1.6"/>
-    <line class="mountain zigzag" x1="91.3559" y1="24.9482" x2="27.6441" y2="49.8964" stroke="#d71920" stroke-width="0.35"/>
-    <line class="valley zigzag" x1="125.3559" y1="24.9482" x2="61.6441" y2="49.8964" stroke="#1756d8" stroke-width="0.35" stroke-dasharray="3 1.6"/>
-    <line class="mountain zigzag" x1="159.3559" y1="24.9482" x2="95.6441" y2="49.8964" stroke="#d71920" stroke-width="0.35"/>
-    <line class="valley zigzag" x1="193.3559" y1="24.9482" x2="129.6441" y2="49.8964" stroke="#1756d8" stroke-width="0.35" stroke-dasharray="3 1.6"/>
-    <line class="mountain zigzag" x1="227.3559" y1="24.9482" x2="163.6441" y2="49.8964" stroke="#d71920" stroke-width="0.35"/>
-    <line class="valley zigzag" x1="-6.3559" y1="49.8964" x2="23.3559" y2="74.8445" stroke="#1756d8" stroke-width="0.35" stroke-dasharray="3 1.6"/>
-    <line class="mountain zigzag" x1="27.6441" y1="49.8964" x2="57.3559" y2="74.8445" stroke="#d71920" stroke-width="0.35"/>
-    <line class="valley zigzag" x1="61.6441" y1="49.8964" x2="91.3559" y2="74.8445" stroke="#1756d8" stroke-width="0.35" stroke-dasharray="3 1.6"/>
-    <line class="mountain zigzag" x1="95.6441" y1="49.8964" x2="125.3559" y2="74.8445" stroke="#d71920" stroke-width="0.35"/>
-    <line class="valley zigzag" x1="129.6441" y1="49.8964" x2="159.3559" y2="74.8445" stroke="#1756d8" stroke-width="0.35" stroke-dasharray="3 1.6"/>
-    <line class="mountain zigzag" x1="163.6441" y1="49.8964" x2="193.3559" y2="74.8445" stroke="#d71920" stroke-width="0.35"/>
-    <line class="valley zigzag" x1="197.6441" y1="49.8964" x2="227.3559" y2="74.8445" stroke="#1756d8" stroke-width="0.35" stroke-dasharray="3 1.6"/>
-    <line class="mountain zigzag" x1="23.3559" y1="74.8445" x2="-6.3559" y2="99.7927" stroke="#d71920" stroke-width="0.35"/>
-    <line class="valley zigzag" x1="57.3559" y1="74.8445" x2="-6.3559" y2="99.7927" stroke="#1756d8" stroke-width="0.35" stroke-dasharray="3 1.6"/>
-    <line class="mountain zigzag" x1="91.3559" y1="74.8445" x2="27.6441" y2="99.7927" stroke="#d71920" stroke-width="0.35"/>
-    <line class="valley zigzag" x1="125.3559" y1="74.8445" x2="61.6441" y2="99.7927" stroke="#1756d8" stroke-width="0.35" stroke-dasharray="3 1.6"/>
-    <line class="mountain zigzag" x1="159.3559" y1="74.8445" x2="95.6441" y2="99.7927" stroke="#d71920" stroke-width="0.35"/>
-    <line class="valley zigzag" x1="193.3559" y1="74.8445" x2="129.6441" y2="99.7927" stroke="#1756d8" stroke-width="0.35" stroke-dasharray="3 1.6"/>
-    <line class="mountain zigzag" x1="227.3559" y1="74.8445" x2="163.6441" y2="99.7927" stroke="#d71920" stroke-width="0.35"/>
-    <line class="valley zigzag" x1="-6.3559" y1="99.7927" x2="23.3559" y2="124.7409" stroke="#1756d8" stroke-width="0.35" stroke-dasharray="3 1.6"/>
-    <line class="mountain zigzag" x1="27.6441" y1="99.7927" x2="57.3559" y2="124.7409" stroke="#d71920" stroke-width="0.35"/>
-    <line class="valley zigzag" x1="61.6441" y1="99.7927" x2="91.3559" y2="124.7409" stroke="#1756d8" stroke-width="0.35" stroke-dasharray="3 1.6"/>
-    <line class="mountain zigzag" x1="95.6441" y1="99.7927" x2="125.3559" y2="124.7409" stroke="#d71920" stroke-width="0.35"/>
-    <line class="valley zigzag" x1="129.6441" y1="99.7927" x2="159.3559" y2="124.7409" stroke="#1756d8" stroke-width="0.35" stroke-dasharray="3 1.6"/>
-    <line class="mountain zigzag" x1="163.6441" y1="99.7927" x2="193.3559" y2="124.7409" stroke="#d71920" stroke-width="0.35"/>
-    <line class="valley zigzag" x1="197.6441" y1="99.7927" x2="227.3559" y2="124.7409" stroke="#1756d8" stroke-width="0.35" stroke-dasharray="3 1.6"/>
+    <line class="mountain row" x1="0" y1="0" x2="30.2942" y2="15.4357" stroke="#d71920" stroke-width="0.35"/>
+    <line class="valley row" x1="30.2942" y1="15.4357" x2="60.5884" y2="0" stroke="#1756d8" stroke-width="0.35" stroke-dasharray="3 1.6"/>
+    <line class="mountain row" x1="60.5884" y1="0" x2="90.8827" y2="15.4357" stroke="#d71920" stroke-width="0.35"/>
+    <line class="valley row" x1="90.8827" y1="15.4357" x2="121.1769" y2="0" stroke="#1756d8" stroke-width="0.35" stroke-dasharray="3 1.6"/>
+    <line class="mountain row" x1="121.1769" y1="0" x2="151.4711" y2="15.4357" stroke="#d71920" stroke-width="0.35"/>
+    <line class="valley row" x1="151.4711" y1="15.4357" x2="181.7653" y2="0" stroke="#1756d8" stroke-width="0.35" stroke-dasharray="3 1.6"/>
+    <line class="valley row" x1="0" y1="28" x2="30.2942" y2="43.4357" stroke="#1756d8" stroke-width="0.35" stroke-dasharray="3 1.6"/>
+    <line class="mountain row" x1="30.2942" y1="43.4357" x2="60.5884" y2="28" stroke="#d71920" stroke-width="0.35"/>
+    <line class="valley row" x1="60.5884" y1="28" x2="90.8827" y2="43.4357" stroke="#1756d8" stroke-width="0.35" stroke-dasharray="3 1.6"/>
+    <line class="mountain row" x1="90.8827" y1="43.4357" x2="121.1769" y2="28" stroke="#d71920" stroke-width="0.35"/>
+    <line class="valley row" x1="121.1769" y1="28" x2="151.4711" y2="43.4357" stroke="#1756d8" stroke-width="0.35" stroke-dasharray="3 1.6"/>
+    <line class="mountain row" x1="151.4711" y1="43.4357" x2="181.7653" y2="28" stroke="#d71920" stroke-width="0.35"/>
+    <line class="mountain row" x1="0" y1="56" x2="30.2942" y2="71.4357" stroke="#d71920" stroke-width="0.35"/>
+    <line class="valley row" x1="30.2942" y1="71.4357" x2="60.5884" y2="56" stroke="#1756d8" stroke-width="0.35" stroke-dasharray="3 1.6"/>
+    <line class="mountain row" x1="60.5884" y1="56" x2="90.8827" y2="71.4357" stroke="#d71920" stroke-width="0.35"/>
+    <line class="valley row" x1="90.8827" y1="71.4357" x2="121.1769" y2="56" stroke="#1756d8" stroke-width="0.35" stroke-dasharray="3 1.6"/>
+    <line class="mountain row" x1="121.1769" y1="56" x2="151.4711" y2="71.4357" stroke="#d71920" stroke-width="0.35"/>
+    <line class="valley row" x1="151.4711" y1="71.4357" x2="181.7653" y2="56" stroke="#1756d8" stroke-width="0.35" stroke-dasharray="3 1.6"/>
+    <line class="valley row" x1="0" y1="84" x2="30.2942" y2="99.4357" stroke="#1756d8" stroke-width="0.35" stroke-dasharray="3 1.6"/>
+    <line class="mountain row" x1="30.2942" y1="99.4357" x2="60.5884" y2="84" stroke="#d71920" stroke-width="0.35"/>
+    <line class="valley row" x1="60.5884" y1="84" x2="90.8827" y2="99.4357" stroke="#1756d8" stroke-width="0.35" stroke-dasharray="3 1.6"/>
+    <line class="mountain row" x1="90.8827" y1="99.4357" x2="121.1769" y2="84" stroke="#d71920" stroke-width="0.35"/>
+    <line class="valley row" x1="121.1769" y1="84" x2="151.4711" y2="99.4357" stroke="#1756d8" stroke-width="0.35" stroke-dasharray="3 1.6"/>
+    <line class="mountain row" x1="151.4711" y1="99.4357" x2="181.7653" y2="84" stroke="#d71920" stroke-width="0.35"/>
+    <line class="mountain row" x1="0" y1="112" x2="30.2942" y2="127.4357" stroke="#d71920" stroke-width="0.35"/>
+    <line class="valley row" x1="30.2942" y1="127.4357" x2="60.5884" y2="112" stroke="#1756d8" stroke-width="0.35" stroke-dasharray="3 1.6"/>
+    <line class="mountain row" x1="60.5884" y1="112" x2="90.8827" y2="127.4357" stroke="#d71920" stroke-width="0.35"/>
+    <line class="valley row" x1="90.8827" y1="127.4357" x2="121.1769" y2="112" stroke="#1756d8" stroke-width="0.35" stroke-dasharray="3 1.6"/>
+    <line class="mountain row" x1="121.1769" y1="112" x2="151.4711" y2="127.4357" stroke="#d71920" stroke-width="0.35"/>
+    <line class="valley row" x1="151.4711" y1="127.4357" x2="181.7653" y2="112" stroke="#1756d8" stroke-width="0.35" stroke-dasharray="3 1.6"/>
+    <line class="valley row" x1="0" y1="140" x2="30.2942" y2="155.4357" stroke="#1756d8" stroke-width="0.35" stroke-dasharray="3 1.6"/>
+    <line class="mountain row" x1="30.2942" y1="155.4357" x2="60.5884" y2="140" stroke="#d71920" stroke-width="0.35"/>
+    <line class="valley row" x1="60.5884" y1="140" x2="90.8827" y2="155.4357" stroke="#1756d8" stroke-width="0.35" stroke-dasharray="3 1.6"/>
+    <line class="mountain row" x1="90.8827" y1="155.4357" x2="121.1769" y2="140" stroke="#d71920" stroke-width="0.35"/>
+    <line class="valley row" x1="121.1769" y1="140" x2="151.4711" y2="155.4357" stroke="#1756d8" stroke-width="0.35" stroke-dasharray="3 1.6"/>
+    <line class="mountain row" x1="151.4711" y1="155.4357" x2="181.7653" y2="140" stroke="#d71920" stroke-width="0.35"/>
+    <line class="valley zigzag" x1="0" y1="0" x2="0" y2="28" stroke="#1756d8" stroke-width="0.35" stroke-dasharray="3 1.6"/>
+    <line class="mountain zigzag" x1="30.2942" y1="15.4357" x2="30.2942" y2="43.4357" stroke="#d71920" stroke-width="0.35"/>
+    <line class="valley zigzag" x1="60.5884" y1="0" x2="60.5884" y2="28" stroke="#1756d8" stroke-width="0.35" stroke-dasharray="3 1.6"/>
+    <line class="mountain zigzag" x1="90.8827" y1="15.4357" x2="90.8827" y2="43.4357" stroke="#d71920" stroke-width="0.35"/>
+    <line class="valley zigzag" x1="121.1769" y1="0" x2="121.1769" y2="28" stroke="#1756d8" stroke-width="0.35" stroke-dasharray="3 1.6"/>
+    <line class="mountain zigzag" x1="151.4711" y1="15.4357" x2="151.4711" y2="43.4357" stroke="#d71920" stroke-width="0.35"/>
+    <line class="valley zigzag" x1="181.7653" y1="0" x2="181.7653" y2="28" stroke="#1756d8" stroke-width="0.35" stroke-dasharray="3 1.6"/>
+    <line class="mountain zigzag" x1="0" y1="28" x2="0" y2="56" stroke="#d71920" stroke-width="0.35"/>
+    <line class="valley zigzag" x1="30.2942" y1="43.4357" x2="30.2942" y2="71.4357" stroke="#1756d8" stroke-width="0.35" stroke-dasharray="3 1.6"/>
+    <line class="mountain zigzag" x1="60.5884" y1="28" x2="60.5884" y2="56" stroke="#d71920" stroke-width="0.35"/>
+    <line class="valley zigzag" x1="90.8827" y1="43.4357" x2="90.8827" y2="71.4357" stroke="#1756d8" stroke-width="0.35" stroke-dasharray="3 1.6"/>
+    <line class="mountain zigzag" x1="121.1769" y1="28" x2="121.1769" y2="56" stroke="#d71920" stroke-width="0.35"/>
+    <line class="valley zigzag" x1="151.4711" y1="43.4357" x2="151.4711" y2="71.4357" stroke="#1756d8" stroke-width="0.35" stroke-dasharray="3 1.6"/>
+    <line class="mountain zigzag" x1="181.7653" y1="28" x2="181.7653" y2="56" stroke="#d71920" stroke-width="0.35"/>
+    <line class="valley zigzag" x1="0" y1="56" x2="0" y2="84" stroke="#1756d8" stroke-width="0.35" stroke-dasharray="3 1.6"/>
+    <line class="mountain zigzag" x1="30.2942" y1="71.4357" x2="30.2942" y2="99.4357" stroke="#d71920" stroke-width="0.35"/>
+    <line class="valley zigzag" x1="60.5884" y1="56" x2="60.5884" y2="84" stroke="#1756d8" stroke-width="0.35" stroke-dasharray="3 1.6"/>
+    <line class="mountain zigzag" x1="90.8827" y1="71.4357" x2="90.8827" y2="99.4357" stroke="#d71920" stroke-width="0.35"/>
+    <line class="valley zigzag" x1="121.1769" y1="56" x2="121.1769" y2="84" stroke="#1756d8" stroke-width="0.35" stroke-dasharray="3 1.6"/>
+    <line class="mountain zigzag" x1="151.4711" y1="71.4357" x2="151.4711" y2="99.4357" stroke="#d71920" stroke-width="0.35"/>
+    <line class="valley zigzag" x1="181.7653" y1="56" x2="181.7653" y2="84" stroke="#1756d8" stroke-width="0.35" stroke-dasharray="3 1.6"/>
+    <line class="mountain zigzag" x1="0" y1="84" x2="0" y2="112" stroke="#d71920" stroke-width="0.35"/>
+    <line class="valley zigzag" x1="30.2942" y1="99.4357" x2="30.2942" y2="127.4357" stroke="#1756d8" stroke-width="0.35" stroke-dasharray="3 1.6"/>
+    <line class="mountain zigzag" x1="60.5884" y1="84" x2="60.5884" y2="112" stroke="#d71920" stroke-width="0.35"/>
+    <line class="valley zigzag" x1="90.8827" y1="99.4357" x2="90.8827" y2="127.4357" stroke="#1756d8" stroke-width="0.35" stroke-dasharray="3 1.6"/>
+    <line class="mountain zigzag" x1="121.1769" y1="84" x2="121.1769" y2="112" stroke="#d71920" stroke-width="0.35"/>
+    <line class="valley zigzag" x1="151.4711" y1="99.4357" x2="151.4711" y2="127.4357" stroke="#1756d8" stroke-width="0.35" stroke-dasharray="3 1.6"/>
+    <line class="mountain zigzag" x1="181.7653" y1="84" x2="181.7653" y2="112" stroke="#d71920" stroke-width="0.35"/>
+    <line class="valley zigzag" x1="0" y1="112" x2="0" y2="140" stroke="#1756d8" stroke-width="0.35" stroke-dasharray="3 1.6"/>
+    <line class="mountain zigzag" x1="30.2942" y1="127.4357" x2="30.2942" y2="155.4357" stroke="#d71920" stroke-width="0.35"/>
+    <line class="valley zigzag" x1="60.5884" y1="112" x2="60.5884" y2="140" stroke="#1756d8" stroke-width="0.35" stroke-dasharray="3 1.6"/>
+    <line class="mountain zigzag" x1="90.8827" y1="127.4357" x2="90.8827" y2="155.4357" stroke="#d71920" stroke-width="0.35"/>
+    <line class="valley zigzag" x1="121.1769" y1="112" x2="121.1769" y2="140" stroke="#1756d8" stroke-width="0.35" stroke-dasharray="3 1.6"/>
+    <line class="mountain zigzag" x1="151.4711" y1="127.4357" x2="151.4711" y2="155.4357" stroke="#d71920" stroke-width="0.35"/>
+    <line class="valley zigzag" x1="181.7653" y1="112" x2="181.7653" y2="140" stroke="#1756d8" stroke-width="0.35" stroke-dasharray="3 1.6"/>
   </g>
 </svg>

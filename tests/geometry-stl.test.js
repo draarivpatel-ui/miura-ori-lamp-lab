@@ -9,7 +9,8 @@ import {
   createAnnularRing,
   createBottomRetainingRing,
   createTopRetainingRing,
-  createAntiGlareCollar
+  createAntiGlareCollar,
+  estimatePleatedShellNormalWall
 } from '../src/geometry.js';
 import { boundingBox, encodeBinarySTL, meshVolume, parseBinarySTL, validateWatertight } from '../src/stl.js';
 
@@ -23,6 +24,8 @@ test('printability constraints satisfy wall, clearance, and 180 mm bed bounds', 
   const shade = createPleatedShell();
   assert.ok(shade.nominalWallMm >= PRINT_LIMITS.minWallMm);
   assert.ok(shade.params.clearanceMm >= PRINT_LIMITS.minClearanceMm);
+  const wallEstimate = estimatePleatedShellNormalWall();
+  assert.ok(wallEstimate.estimatedMinimumNormalWallMm >= PRINT_LIMITS.minWallMm, JSON.stringify(wallEstimate));
   for (const mesh of [shade, createBottomRetainingRing(), createTopRetainingRing(), createAntiGlareCollar()]) {
     const box = boundingBox(mesh);
     assert.ok(box.size[0] <= PRINT_LIMITS.maxBedXmm, `${mesh.name} x=${box.size[0]}`);
@@ -35,6 +38,7 @@ test('retaining rings include an inward snap bead and mirrored top/bottom orient
   const top = createTopRetainingRing();
   const minRadius = Math.min(...bottom.vertices.map(([x, y]) => Math.hypot(x, y)));
   assert.ok(minRadius < bottom.params.innerR);
+  assert.ok(bottom.params.innerR >= bottom.params.radiusMm + bottom.params.amplitudeMm + bottom.params.clearanceMm);
   assert.equal(bottom.params.snapBeadMm > 0, true);
   assert.notEqual(bottom.name, top.name);
   assert.equal(bottom.faces.length, top.faces.length);

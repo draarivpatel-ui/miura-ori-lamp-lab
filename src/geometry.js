@@ -8,11 +8,12 @@ export const PRINT_LIMITS = Object.freeze({
 export const DEFAULT_LAMP = Object.freeze({
   radiusMm: 42,
   heightMm: 74,
-  wallMm: 2.2,
+  wallMm: 2.7,
   clearanceMm: 0.4,
-  pleatsAround: 14,
-  rows: 10,
-  amplitudeMm: 5.5,
+  pleatsAround: 12,
+  rows: 12,
+  rowPhaseShift: 0.1,
+  amplitudeMm: 4.0,
   ringHeightMm: 6,
   ringWidthMm: 6,
   collarHeightMm: 16
@@ -29,8 +30,9 @@ function centeredTriangleWave(x) {
 
 export function pleatRadius(row, col, options = {}) {
   const p = { ...DEFAULT_LAMP, ...options };
-  const angleTurns = col / p.pleatsAround / 2;
-  const phase = angleTurns * p.pleatsAround + row * 0.5;
+  const radialSegments = p.pleatsAround * 2;
+  const angleTurns = (col / radialSegments) * p.pleatsAround;
+  const phase = angleTurns + row * p.rowPhaseShift;
   return p.radiusMm + p.amplitudeMm * centeredTriangleWave(phase);
 }
 
@@ -78,6 +80,35 @@ export function createPleatedShell(options = {}) {
   return { name: 'miura-pleated-shade', vertices, faces, params: p, nominalWallMm: p.wallMm };
 }
 
+export function estimatePleatedShellNormalWall(options = {}) {
+  const p = { ...DEFAULT_LAMP, ...options };
+  const radialSegments = p.pleatsAround * 2;
+  const dtheta = (2 * Math.PI) / radialSegments;
+  const dz = p.heightMm / p.rows;
+  let minRatio = Infinity;
+  for (let row = 0; row <= p.rows; row++) {
+    for (let col = 0; col < radialSegments; col++) {
+      const r = pleatRadius(row, col, p);
+      const angularSlopes = [
+        (pleatRadius(row, col + 1, p) - r) / dtheta,
+        (r - pleatRadius(row, col - 1, p)) / dtheta
+      ];
+      const verticalSlopes = [];
+      if (row < p.rows) verticalSlopes.push((pleatRadius(row + 1, col, p) - r) / dz);
+      if (row > 0) verticalSlopes.push((r - pleatRadius(row - 1, col, p)) / dz);
+      const drdtheta = Math.max(...angularSlopes.map(Math.abs));
+      const drdz = verticalSlopes.length ? Math.max(...verticalSlopes.map(Math.abs)) : 0;
+      const normalRatio = 1 / Math.sqrt(1 + (drdtheta / r) ** 2 + drdz ** 2);
+      minRatio = Math.min(minRatio, normalRatio);
+    }
+  }
+  return {
+    nominalRadialWallMm: p.wallMm,
+    minimumNormalRatio: minRatio,
+    estimatedMinimumNormalWallMm: p.wallMm * minRatio
+  };
+}
+
 function signedVolume(mesh) {
   let volume = 0;
   for (const f of mesh.faces) {
@@ -119,7 +150,7 @@ export function createRevolvedProfile(profile, segments = 56, name = 'revolved-p
 
 export function retainingRingProfile(options = {}) {
   const p = { ...DEFAULT_LAMP, ...options };
-  const innerR = p.radiusMm - p.amplitudeMm - p.wallMm - p.clearanceMm;
+  const innerR = p.radiusMm + p.amplitudeMm + p.clearanceMm;
   const outerR = innerR + p.ringWidthMm;
   const h = p.ringHeightMm;
   const bead = Math.min(0.8, p.ringWidthMm * 0.18);

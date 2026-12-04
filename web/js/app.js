@@ -24,24 +24,28 @@
   }
 
   function sheetPoints(v) {
-    const k = MiuraCore.kinematics(v.a, v.b, v.alpha, v.theta);
-    const cols = 16;
-    const rows = 10;
-    const pts = [];
-    const widthFlat = cols * v.b;
-    const heightFlat = rows * v.a * Math.sin(v.alpha * Math.PI / 180);
-    for (let j = 0; j <= rows; j++) {
-      for (let i = 0; i <= cols; i++) {
-        const zig = (i + j) % 2 ? -1 : 1;
-        const x0 = i * v.b + (j % 2) * v.b * 0.5 - widthFlat * 0.5;
-        const y0 = j * v.a * Math.sin(v.alpha * Math.PI / 180) - heightFlat * 0.5;
-        const x = x0 * k.ratioY;
-        const y = y0 * k.ratioX;
-        const z = zig * k.H * (0.7 + 0.3 * Math.sin(i * 0.7));
-        pts.push({ i, j, x, y, z, lum: Math.max(0, Math.min(1, v.light * (0.45 + 0.55 * (z / Math.max(1e-9, k.H) + 1) / 2))) });
-      }
-    }
-    return { pts, cols, rows, k };
+    const cols = 14;
+    const rows = 9;
+    const rigid = MiuraCore.rigidSheet(v.a, v.b, v.alpha, v.theta, cols, rows);
+    const k = rigid.kinematics;
+    const maxX = cols * k.S;
+    const maxY = rows * k.L + k.V;
+    const centerX = maxX / 2;
+    const centerY = maxY / 2;
+    const centerZ = k.H / 2;
+    const pts = rigid.vertices.map((p, n) => {
+      const i = n % (cols + 1);
+      const j = Math.floor(n / (cols + 1));
+      const z01 = k.H < 1e-9 ? 0.5 : p[2] / k.H;
+      return {
+        i, j,
+        x: p[0] - centerX,
+        y: p[1] - centerY,
+        z: p[2] - centerZ,
+        lum: Math.max(0, Math.min(1, v.light * (0.34 + 0.66 * z01)))
+      };
+    });
+    return { pts, quads: rigid.quads, cols, rows, k, width: maxX, height: maxY };
   }
 
   function drawFolding() {
@@ -57,7 +61,15 @@
 
     const sheet = sheetPoints(v);
     const at = (i, j) => sheet.pts[j * (sheet.cols + 1) + i];
-    const scale = 3.5;
+    const raw = sheet.pts.map(s => project(s.x, s.y, s.z, 0, 0, 1));
+    const minX = Math.min(...raw.map(p => p[0]));
+    const maxX = Math.max(...raw.map(p => p[0]));
+    const minY = Math.min(...raw.map(p => p[1]));
+    const maxY = Math.max(...raw.map(p => p[1]));
+    const scale = Math.max(0.35, Math.min(
+      (canvas.width * 0.78) / Math.max(1, maxX - minX),
+      (canvas.height * 0.66) / Math.max(1, maxY - minY)
+    ));
     const cx = canvas.width / 2;
     const cy = canvas.height / 2 + 20;
     for (let j = 0; j < sheet.rows; j++) {
@@ -80,7 +92,7 @@
     ctx.font = '15px ui-monospace, monospace';
     ctx.fillText(`θ=${v.theta}°  α=${v.alpha}°  H=${sheet.k.H.toFixed(2)}mm  ν=${sheet.k.nu.toFixed(3)}`, 18, 28);
     ctx.fillStyle = '#9aa6c4';
-    ctx.fillText('red/blue crease tint = mountain/valley scoring families; brightness = idealized LED backlight transmission', 18, canvas.height - 18);
+    ctx.fillText('exact rigid-sheet vertices; red/blue crease tint = mountain/valley families; brightness = idealized LED transmission', 18, canvas.height - 18);
   }
 
   function drawPoisson() {

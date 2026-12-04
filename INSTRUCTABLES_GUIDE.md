@@ -89,7 +89,13 @@ V = b cos(alpha) / r(theta)
 nu = -cos^2(theta) tan^2(alpha)
 ```
 
-The test suite verifies that the modeled rigid parallelogram keeps both side lengths and its included angle invariant across the folding interval.
+The test suite verifies that the modeled rigid parallelogram keeps both side lengths and its included angle invariant across the folding interval. The browser studio uses the periodic rigid-sheet coordinates
+
+```text
+P(i,j) = (i S, j L + (i mod 2) V, (j mod 2) H)
+```
+
+so the displayed motion is driven by the same one-degree-of-freedom kinematics rather than by a decorative scaling approximation.
 
 ### Suggested media
 
@@ -210,7 +216,7 @@ It verifies:
 - deterministic SVG crease-pattern export
 - absence of external runtime CDN references in the web studio
 
-Current draft test status: **16 passing, 0 failing**.
+Current draft test status: **18 passing, 0 failing**.
 
 These are software geometry checks. They are not a substitute for printer calibration, material selection, or physical safety review.
 

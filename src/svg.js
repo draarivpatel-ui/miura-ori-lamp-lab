@@ -6,14 +6,14 @@ function fmt(n) {
 
 export function creasePatternData(cellInput = {}, cellsX = 6, cellsY = 5) {
   const cell = cellInput.alpha ? cellInput : createMiuraCell(cellInput);
-  const dx = cell.b;
-  const dy = cell.a * Math.sin(cell.alpha);
-  const skew = cell.a * Math.cos(cell.alpha) * 0.5;
+  const stepX = cell.b * Math.sin(cell.alpha);
+  const offsetY = cell.b * Math.cos(cell.alpha);
+  const stepY = cell.a;
+  const point = (i, j) => [i * stepX, j * stepY + (i % 2) * offsetY];
   const rows = [];
   for (let j = 0; j <= cellsY; j++) {
-    const offset = (j % 2 ? skew : -skew) + (j % 2 ? dx * 0.5 : 0);
     const row = [];
-    for (let i = 0; i <= cellsX; i++) row.push([i * dx + offset, j * dy]);
+    for (let i = 0; i <= cellsX; i++) row.push(point(i, j));
     rows.push(row);
   }
   const segments = [];
@@ -24,11 +24,18 @@ export function creasePatternData(cellInput = {}, cellsX = 6, cellsY = 5) {
   }
   for (let j = 0; j < cellsY; j++) {
     for (let i = 0; i <= cellsX; i++) {
-      const ni = Math.max(0, Math.min(cellsX, i + (j % 2 ? -1 : 0)));
-      segments.push({ a: rows[j][i], b: rows[j + 1][ni], type: (i + j) % 2 ? 'mountain' : 'valley', family: 'zigzag' });
+      segments.push({ a: rows[j][i], b: rows[j + 1][i], type: (i + j) % 2 ? 'mountain' : 'valley', family: 'zigzag' });
     }
   }
-  return { cell, cellsX, cellsY, rows, segments, width: cellsX * dx + Math.abs(skew) * 2 + dx * 0.5, height: cellsY * dy };
+  return {
+    cell,
+    cellsX,
+    cellsY,
+    rows,
+    segments,
+    width: cellsX * stepX,
+    height: cellsY * stepY + Math.abs(offsetY)
+  };
 }
 
 export function exportCreaseSVG(cellInput = {}, cellsX = 6, cellsY = 5) {

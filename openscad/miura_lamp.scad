@@ -7,10 +7,10 @@ $fn = 96;
 // User parameters
 radius = 42;             // mean diffuser radius
 height = 74;             // diffuser height
-wall = 2.2;              // structural wall, constrained to >= 2.0 mm
+wall = 2.7;              // structural wall, constrained to >= 2.0 mm
 clearance = 0.4;         // snap clearance, constrained to >= 0.35 mm
-pleats = 14;             // pleat count around circumference
-amplitude = 5.5;         // radial pleat amplitude
+pleats = 12;             // pleat count around circumference
+amplitude = 4.0;         // radial pleat amplitude
 ring_height = 6;
 ring_width = 6;
 collar_height = 16;
@@ -39,7 +39,7 @@ module pleated_prism_shell() {
 }
 
 module retaining_ring(z=0) {
-  inner = radius - amplitude - wall - clearance;
+  inner = radius + amplitude + clearance;
   bead = min(0.8, ring_width * 0.18);
   // Rotated closed annular profile with a shallow inward snap bead.
   translate([0,0,z]) rotate_extrude(convexity=8)
@@ -55,6 +55,10 @@ module retaining_ring(z=0) {
     ]);
 }
 
+module top_retaining_ring(z=0) {
+  translate([0,0,z+ring_height]) mirror([0,0,1]) retaining_ring(0);
+}
+
 module anti_glare_collar() {
   inner_bottom = 18;
   inner_top = 25;
@@ -67,12 +71,12 @@ module anti_glare_collar() {
 module assembly() {
   color([0.95,0.78,0.38,0.72]) translate([0,0,ring_height]) pleated_prism_shell();
   color([0.18,0.32,0.52]) retaining_ring(0);
-  color([0.18,0.32,0.52]) translate([0,0,height+ring_height]) retaining_ring(0);
+  color([0.18,0.32,0.52]) top_retaining_ring(height+ring_height);
   color([0.08,0.08,0.09]) translate([0,0,ring_height]) anti_glare_collar();
 }
 
 if (part == "shade") pleated_prism_shell();
-else if (part == "top_ring") retaining_ring();
+else if (part == "top_ring") top_retaining_ring();
 else if (part == "bottom_ring") retaining_ring();
 else if (part == "collar") anti_glare_collar();
 else assembly();

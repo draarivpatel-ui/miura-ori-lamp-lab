@@ -125,18 +125,74 @@ export function sampleKinematics(cellInput = {}, count = 46) {
   return Array.from({ length: n }, (_, i) => miuraKinematics(cell, (i / (n - 1)) * 90));
 }
 
-export function foldedPatchVertices(cellInput = {}, thetaDeg = 20, cellsX = 5, cellsY = 4) {
+export function rigidSheetVertices(cellInput = {}, thetaDeg = 20, cols = 5, rows = 4) {
   const cell = cellInput.alpha ? cellInput : createMiuraCell(cellInput);
   const k = miuraKinematics(cell, thetaDeg);
   const vertices = [];
-  for (let j = 0; j <= cellsY; j++) {
-    for (let i = 0; i <= cellsX; i++) {
-      const parity = (i + j) % 2 === 0 ? 1 : -1;
-      const x = i * k.S + (j % 2) * k.V * 0.5;
-      const y = j * k.L;
-      const z = parity * k.H * 0.5;
-      vertices.push([x, y, z]);
+  const index = (i, j) => j * (cols + 1) + i;
+  for (let j = 0; j <= rows; j++) {
+    for (let i = 0; i <= cols; i++) {
+      vertices.push([
+        i * k.S,
+        j * k.L + (i % 2) * k.V,
+        (j % 2) * k.H
+      ]);
     }
   }
-  return { vertices, cellsX, cellsY, kinematics: k };
+  const quads = [];
+  for (let j = 0; j < rows; j++) {
+    for (let i = 0; i < cols; i++) {
+      quads.push([index(i, j), index(i + 1, j), index(i + 1, j + 1), index(i, j + 1)]);
+    }
+  }
+  return { vertices, quads, cols, rows, kinematics: k };
+}
+
+function sub3(a, b) {
+  return [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+}
+
+function cross3(a, b) {
+  return [
+    a[1] * b[2] - a[2] * b[1],
+    a[2] * b[0] - a[0] * b[2],
+    a[0] * b[1] - a[1] * b[0]
+  ];
+}
+
+export function verifyRigidSheet(cellInput = {}, thetaDeg = 20, cols = 5, rows = 4, tolerance = 1e-9) {
+  const cell = cellInput.alpha ? cellInput : createMiuraCell(cellInput);
+  const sheet = rigidSheetVertices(cell, thetaDeg, cols, rows);
+  let maxAcrossError = 0;
+  let maxAlongError = 0;
+  let maxPlanarityError = 0;
+  for (let j = 0; j <= rows; j++) {
+    for (let i = 0; i < cols; i++) {
+      const p0 = sheet.vertices[j * (cols + 1) + i];
+      const p1 = sheet.vertices[j * (cols + 1) + i + 1];
+      maxAcrossError = Math.max(maxAcrossError, Math.abs(norm(sub3(p1, p0)) - cell.b));
+    }
+  }
+  for (let j = 0; j < rows; j++) {
+    for (let i = 0; i <= cols; i++) {
+      const p0 = sheet.vertices[j * (cols + 1) + i];
+      const p1 = sheet.vertices[(j + 1) * (cols + 1) + i];
+      maxAlongError = Math.max(maxAlongError, Math.abs(norm(sub3(p1, p0)) - cell.a));
+    }
+  }
+  for (const q of sheet.quads) {
+    const a0 = sheet.vertices[q[0]];
+    const u = sub3(sheet.vertices[q[1]], a0);
+    const v = sub3(sheet.vertices[q[2]], a0);
+    const w = sub3(sheet.vertices[q[3]], a0);
+    const characteristicVolume = cell.a * cell.b * Math.max(1, sheet.kinematics.H);
+    maxPlanarityError = Math.max(maxPlanarityError, Math.abs(dot(cross3(u, v), w)) / characteristicVolume);
+  }
+  return {
+    sheet,
+    maxAcrossError,
+    maxAlongError,
+    maxPlanarityError,
+    rigid: maxAcrossError <= tolerance && maxAlongError <= tolerance && maxPlanarityError <= tolerance
+  };
 }
