@@ -1,0 +1,24 @@
+{
+  "name": "miura-ori-lamp-lab",
+  "version": "1.0.0",
+  "description": "Parametric rigid-foldable Miura-ori pleated LED diffuser and auxetic kinematics lab. Local-only, zero runtime dependencies.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test",
+    "generate": "node scripts/generate.js"
+  },
+  "keywords": [
+    "origami",
+    "miura-ori",
+    "auxetic",
+    "openscad",
+    "stl",
+    "led",
+    "zero-dependency"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MiuraOriLampLab — Folding & Backlit Luminance Studio</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>MiuraOriLampLab</h1>
+    <p>Parametric rigid-foldable origami pleated LED diffuser & auxetic kinematics lab. Offline, local-only, zero dependencies.</p>
+    <strong class="safety">LED tea lights only — never use candles or open flame in or near this shade.</strong>
+  </header>
+
+  <main>
+    <section class="panel controls" aria-label="parameters">
+      <label>Fold angle θ <output id="thetaOut">24°</output>
+        <input id="theta" type="range" min="0" max="90" step="1" value="24">
+      </label>
+      <label>Sector angle α <output id="alphaOut">63°</output>
+        <input id="alpha" type="range" min="35" max="80" step="1" value="63">
+      </label>
+      <label>Edge a <output id="aOut">28 mm</output>
+        <input id="edgeA" type="range" min="18" max="42" step="1" value="28">
+      </label>
+      <label>Edge b <output id="bOut">34 mm</output>
+        <input id="edgeB" type="range" min="22" max="48" step="1" value="34">
+      </label>
+      <label>Backlight intensity <output id="lightOut">72%</output>
+        <input id="light" type="range" min="10" max="100" step="1" value="72">
+      </label>
+      <div class="buttons">
+        <button id="animate">Pause folding animation</button>
+        <button id="exportStl">Export parametric STL</button>
+        <button id="exportSvg">Export SVG crease pattern</button>
+      </div>
+      <dl id="readout" class="readout"></dl>
+    </section>
+
+    <section class="panel stage">
+      <h2>Rigid folding + backlit luminance preview</h2>
+      <canvas id="foldCanvas" width="900" height="560"></canvas>
+    </section>
+
+    <section class="panel plot">
+      <h2>In-plane Poisson's ratio vs fold angle</h2>
+      <canvas id="poissonCanvas" width="900" height="300"></canvas>
+      <p>The negative slope coupling is the auxetic signature: both planar cell dimensions contract together as the ideal Miura cell folds.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>CAD-render/mathematical preview only. No physical performance claim is made by this page.</p>
+  </footer>
+
+  <script src="js/miura-core.js"></script>
+  <script src="js/stl-core.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
